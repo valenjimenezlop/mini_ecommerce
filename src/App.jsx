@@ -1,4 +1,4 @@
-import { useEffect, useState} from 'react'
+import { useEffect, useState } from 'react'
 
 function App() {
 
@@ -11,15 +11,15 @@ function App() {
 
   useEffect(() => {
     fetch('https://dummyjson.com/products')
-    .then(res => res.json())
-    .then(data => {
-      setProducts(data.products)
-      setLoading(false)
-    })
-    .catch(err => {
-      setError("No se pudieron cargar los productos")
-      setLoading(false)
-    })
+      .then(res => res.json())
+      .then(data => {
+        setProducts(data.products)
+        setLoading(false)
+      })
+      .catch(err => {
+        setError(err.message)
+        setLoading(false)
+      })
   }, [])
 
   if (loading) {
@@ -33,7 +33,7 @@ function App() {
     <main className="main-container">
       <h1>Mini Ecommerce</h1>
       <section className="filters" >
-      <input type="text" placeholder='Search Products ' className='search-input' value={search} onChange={(e) => setSearch(e.target.value)} />
+        <input type="text" placeholder='Search Products ' className='search-input' value={search} onChange={(e) => setSearch(e.target.value)} />
         <select className="selected-filters" value={categorySelected} onChange={(e) => setCategorySelected(e.target.value)}>
           <option>All Categories</option>
           <option>Beaty</option>
@@ -46,15 +46,25 @@ function App() {
         </label>
       </section>
       <section className="product-list">
-        {products.map(product => (
-        <article key={product.id} className="card">
-          <img src={product.thumbnail} alt={product.title} />
-          <h3>{product.title}</h3>
-          <p><b>Precio: </b>${product.price}</p>
-          <p><b>Descuento: </b> {product.discount}% </p>
-          <p><b>Rating</b> ⭐⭐⭐⭐ </p>
-        </article>
-        ))}
+        {products.map(product => {
+          const precioFinal = product.price - (product.price * product.discount / 100);
+          return (
+            <article key={product.id} className="card">
+              <img src={product.thumbnail} alt={product.title} />
+              <h3>{product.title}</h3>
+              <p style={{ textDecoration: 'line-through', color: '#999' }}>Original: ${product.price}</p>
+              {product.discountPercentage > 0 && (
+                <>
+                  <p style={{ color: 'green', fontWeight: 'bold' }}>Oferta: ${precioFinal.toFixed(2)}</p>
+                  <span style={{ background: '#ff4444', color: 'white', padding: '3px 8px', borderRadius: '4px', fontSize: '12px' }}>
+                    -{product.discountPercentage}%
+                  </span>
+                </>
+              )}
+              <p>Rating: {'⭐'.repeat(Math.round(product.rating))}</p>
+            </article>
+          )
+        })}
       </section>
     </main>
   )

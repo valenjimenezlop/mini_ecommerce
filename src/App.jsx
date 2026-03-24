@@ -1,14 +1,33 @@
-import { useState} from 'react'
+import { useEffect, useState} from 'react'
 
 function App() {
 
-  const [products, setProducts] = useState([
-    { id: 1, title: 'iPhone 11', price: 549, discountPercentage: 10, rating: 4, thumbnail: 'https://dummyjson.com/file/product-images/1.png' },
-    { id: 2, title: 'Samsung Galaxy', price: 800, discountPercentage: 0, rating: 3, thumbnail: 'https://dummyjson.com/file/product-images/2.png' }
-  ])
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
   const [categorySelected, setCategorySelected] = useState('All Categories')
   const [descoutnOnly, setDescountOnly] = useState(false)
   const [search, setSearch] = useState('')
+
+  useEffect(() => {
+    fetch('https://dummyjson.com/products')
+    .then(res => res.json())
+    .then(data => {
+      setProducts(data.products)
+      setLoading(false)
+    })
+    .catch(err => {
+      setError("No se pudieron cargar los productos")
+      setLoading(false)
+    })
+  }, [])
+
+  if (loading) {
+    return <p>Cargando productos...</p>
+  }
+  if (error) {
+    return <p>{error}</p>
+  }
 
   return (
     <main className="main-container">

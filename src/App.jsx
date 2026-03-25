@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ProductCard } from './Components/ProductCard.jsx'
+import { SearchBar } from './Components/SearchBar.jsx'
 
 function App() {
 
@@ -36,7 +37,7 @@ function App() {
     <main className="main-container">
       <h1>Mini Ecommerce</h1>
       <section className="filters" >
-        <input type="text" placeholder='Search Products ' className='search-input' value={search} onChange={(e) => setSearch(e.target.value)} />
+        <SearchBar search={search} setSearch={setSearch} />
         <select
           value={categorySelected}
           onChange={(e) => setCategorySelected(e.target.value)}

@@ -52,3 +52,80 @@ h1{
   height: 25px;
   text-transform: capitalize;
 }
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+/* Tarjeta tipo popup */
+.modal-content {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+
+  width: 320px; /* 🔥 más pequeña */
+  max-width: 90%;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+  text-align: center;
+
+  animation: scaleIn 0.2s ease;
+}
+
+/* Imagen más controlada */
+.modal-content img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+/* Título */
+.modal-content h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+/* Texto */
+.modal-content p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+/* Precio destacado */
+.modal-content strong {
+  color: #000;
+}
+
+/* Botón pequeño */
+.modal-content button {
+  margin-top: 10px;
+  padding: 6px 12px;
+  font-size: 13px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #222;
+  color: white;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.modal-content button:hover {
+  background: #444;
+}

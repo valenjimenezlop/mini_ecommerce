@@ -54,20 +54,24 @@ function App() {
     <main className="main-container">
       <h1>Mini Ecommerce</h1>
       <section className="filters" >
-        <SearchBar search={search} setSearch={setSearch} />
+        <SearchBar search={search} setSearch={setSearch} className='serch-input'/>
         <CategoryFilter
           categories={UniqueCategories}
           categorySelected={categorySelected}
           setCategorySelected={setCategorySelected}
         />
         <label>
-          <input type="checkbox" checked={discountOnly} onChange={(e) => setDiscountOnly(e.target.checked)} /> Solo con descuento
+          <input type="checkbox" checked={discountOnly} onChange={(e) => setDiscountOnly(e.target.checked)} /> Only with Discount
         </label>
       </section>
       <section className="product-list">
-        {filteredProducts.map(product => (
-          <ProductCard key={product.id} product={product} />
-        ))}
+        {filteredProducts.length > 0 ? (
+          filteredProducts.map(product => (
+            <ProductCard key={product.id} product={product} />
+          ))
+        ) : (
+          <p>No se encontraron productos</p>
+        )}
       </section>
     </main>
   )

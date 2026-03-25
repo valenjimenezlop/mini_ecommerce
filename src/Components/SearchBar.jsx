@@ -1,10 +1,10 @@
 import React from 'react'
 
-export const SearchBar = (search, setSearch) => {
+export const SearchBar = ({search, setSearch}) => {
   return (
     <input
       type="text"
-      placeholder="Buscar productos"
+      placeholder="Search Products ..."
       value={search}
       onChange={(e) => setSearch(e.target.value)}
     />

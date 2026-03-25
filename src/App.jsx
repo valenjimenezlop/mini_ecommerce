@@ -9,7 +9,7 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [categorySelected, setCategorySelected] = useState('All Categories')
-  const [descoutnOnly, setDescountOnly] = useState(false)
+  const [discountOnly, setDiscountOnly] = useState(false)
   const [search, setSearch] = useState('')
 
   useEffect(() => {
@@ -47,7 +47,7 @@ function App() {
           setCategorySelected={setCategorySelected}
         />
         <label>
-          <input type="checkbox" checked={descoutnOnly} onChange={(e) => setDescountOnly(e.target.checked)} /> Solo con descuento
+          <input type="checkbox" checked={discountOnly} onChange={(e) => setDiscountOnly(e.target.checked)} /> Solo con descuento
         </label>
       </section>
       <section className="product-list">

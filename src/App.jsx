@@ -36,6 +36,20 @@ function App() {
 
   const UniqueCategories = ['All Categories', ...new Set(products.map(p => p.category))]
 
+  const filteredProducts = products.filter(product => {
+
+    // filtro por categoría
+    const matchCategory = categorySelected === 'All Categories' || product.category === categorySelected
+
+    // filtro por descuento
+    const matchDiscount = !discountOnly || product.discountPercentage > 0
+
+    // filtro por búsqueda
+    const matchSearch = product.title.toLowerCase().includes(search.toLowerCase())
+
+    return matchCategory && matchDiscount && matchSearch
+  })
+
   return (
     <main className="main-container">
       <h1>Mini Ecommerce</h1>
@@ -51,7 +65,7 @@ function App() {
         </label>
       </section>
       <section className="product-list">
-        {products.map(product => (
+        {filteredProducts.map(product => (
           <ProductCard key={product.id} product={product} />
         ))}
       </section>

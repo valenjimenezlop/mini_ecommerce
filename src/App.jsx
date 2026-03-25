@@ -11,6 +11,7 @@ function App() {
   const [categorySelected, setCategorySelected] = useState('All Categories')
   const [discountOnly, setDiscountOnly] = useState(false)
   const [search, setSearch] = useState('')
+  const [sortOption, setSortOption] = useState('')
 
   useEffect(() => {
     setLoading(true)
@@ -50,11 +51,18 @@ function App() {
     return matchCategory && matchDiscount && matchSearch
   })
 
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+  if (sortOption === 'price-asc') return a.price - b.price
+  if (sortOption === 'price-desc') return b.price - a.price
+  if (sortOption === 'rating') return b.rating - a.rating
+  return 0
+})  
+
   return (
     <main className="main-container">
       <h1>Mini Ecommerce</h1>
       <section className="filters" >
-        <SearchBar search={search} setSearch={setSearch} className='serch-input'/>
+        <SearchBar search={search} setSearch={setSearch} className='serch-input' />
         <CategoryFilter
           categories={UniqueCategories}
           categorySelected={categorySelected}
@@ -63,10 +71,16 @@ function App() {
         <label>
           <input type="checkbox" checked={discountOnly} onChange={(e) => setDiscountOnly(e.target.checked)} /> Only with Discount
         </label>
+        <select onChange={(e) => setSortOption(e.target.value)}>
+          <option value=""> Default </option>
+          <option value="price-asc">Price, Ascending </option>
+          <option value="price-desc">Price, Descending </option>
+          <option value="rating"> BesRating</option>
+        </select>
       </section>
       <section className="product-list">
         {filteredProducts.length > 0 ? (
-          filteredProducts.map(product => (
+          sortedProducts.map(product => (
             <ProductCard key={product.id} product={product} />
           ))
         ) : (

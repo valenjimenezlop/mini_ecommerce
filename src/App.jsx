@@ -29,17 +29,20 @@ function App() {
     return <p>{error}</p>
   }
 
+  const UniqueCategories = ['All Categories', ...new Set(products.map(p => p.category))]
+
   return (
     <main className="main-container">
       <h1>Mini Ecommerce</h1>
       <section className="filters" >
         <input type="text" placeholder='Search Products ' className='search-input' value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select className="selected-filters" value={categorySelected} onChange={(e) => setCategorySelected(e.target.value)}>
-          <option>All Categories</option>
-          <option>Beaty</option>
-          <option>Fragances</option>
-          <option>Furniture</option>
-          <option>Groceries</option>
+        <select
+          value={categorySelected}
+          onChange={(e) => setCategorySelected(e.target.value)}
+        >
+          {UniqueCategories.map(cat => (
+            <option key={cat} value={cat}>{cat}</option>
+          ))}
         </select>
         <label>
           <input type="checkbox" checked={descoutnOnly} onChange={(e) => setDescountOnly(e.target.checked)} /> Solo con descuento

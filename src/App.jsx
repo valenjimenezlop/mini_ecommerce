@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ProductCard } from './Components/ProductCard.jsx'
 import { SearchBar } from './Components/SearchBar.jsx'
+import { CategoryFilter } from './Components/CategoryFilter.jsx'
 
 function App() {
 
@@ -38,14 +39,11 @@ function App() {
       <h1>Mini Ecommerce</h1>
       <section className="filters" >
         <SearchBar search={search} setSearch={setSearch} />
-        <select
-          value={categorySelected}
-          onChange={(e) => setCategorySelected(e.target.value)}
-        >
-          {UniqueCategories.map(cat => (
-            <option key={cat} value={cat}>{cat}</option>
-          ))}
-        </select>
+        <CategoryFilter
+          categories={UniqueCategories}
+          categorySelected={categorySelected}
+          setCategorySelected={setCategorySelected}
+        />
         <label>
           <input type="checkbox" checked={descoutnOnly} onChange={(e) => setDescountOnly(e.target.checked)} /> Solo con descuento
         </label>

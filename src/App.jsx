@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ProductCard } from './Components/ProductCard.jsx'
 
 function App() {
 
@@ -49,25 +50,9 @@ function App() {
         </label>
       </section>
       <section className="product-list">
-        {products.map(product => {
-          const precioFinal = product.price - (product.price * product.discount / 100);
-          return (
-            <article key={product.id} className="card">
-              <img src={product.thumbnail} alt={product.title} />
-              <h3>{product.title}</h3>
-              <p style={{ textDecoration: 'line-through', color: '#999' }}>Original: ${product.price}</p>
-              {product.discountPercentage > 0 && (
-                <>
-                  <p style={{ color: 'green', fontWeight: 'bold' }}>Oferta: ${precioFinal.toFixed(2)}</p>
-                  <span style={{ background: '#ff4444', color: 'white', padding: '3px 8px', borderRadius: '4px', fontSize: '12px' }}>
-                    -{product.discountPercentage}%
-                  </span>
-                </>
-              )}
-              <p>Rating: {'⭐'.repeat(Math.round(product.rating))}</p>
-            </article>
-          )
-        })}
+        {products.map(product => (
+          <ProductCard key={product.id} product={product} />
+        ))}
       </section>
     </main>
   )

@@ -13,6 +13,8 @@ function App() {
   const [search, setSearch] = useState('')
 
   useEffect(() => {
+    setLoading(true)
+
     fetch('https://dummyjson.com/products')
       .then(res => res.json())
       .then(data => {
